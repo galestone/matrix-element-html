@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Element</title>
+  <link rel="icon" type="image/svg+xml" href="element-logo.svg">
+  <meta name="description" content="面向 Telegram 用户的 Matrix / Element X 入门指南：如何连接 yyyy.im homeserver 并开始聊天。">
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #1a2332;
+      --surface-2: #243044;
+      --border: #2d3f56;
+      --text: #e8edf4;
+      --text-muted: #9aa8bc;
+      --accent: #0dbd8b;
+      --accent-soft: rgba(13, 189, 139, 0.12);
+      --accent-hover: #0aa876;
+      --warning: #f0b429;
+      --warning-soft: rgba(240, 180, 41, 0.12);
+      --info: #5b9cf5;
+      --info-soft: rgba(91, 156, 245, 0.12);
+      --radius: 14px;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+      --font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      --mono: "SF Mono", "JetBrains Mono", "Fira Code", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(13, 189, 139, 0.18), transparent),
+        radial-gradient(ellipse 60% 40% at 90% 10%, rgba(91, 156, 245, 0.12), transparent);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    header {
+      text-align: center;
+      padding: 2.5rem 0 2rem;
+    }
+
+    .brand-logo {
+      display: block;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 1rem;
+    }
+
+    .brand-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(13, 189, 139, 0.25);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 5vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .server-card {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin: 2rem 0;
+      box-shadow: var(--shadow);
+    }
+
+    .server-card h2 {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .server-info {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .server-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.5rem 1rem;
+    }
+
+    .server-row dt {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      min-width: 7rem;
+    }
+
+    .server-row dd {
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      color: var(--accent);
+      word-break: break-all;
+    }
+
+    nav.toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    nav.toc h2 {
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    nav.toc ol {
+      padding-left: 1.25rem;
+      columns: 2;
+      column-gap: 2rem;
+    }
+
+    @media (max-width: 600px) {
+      nav.toc ol { columns: 1; }
+    }
+
+    nav.toc a {
+      color: var(--info);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    nav.toc a:hover { text-decoration: underline; }
+
+    section {
+      margin-bottom: 2.75rem;
+    }
+
+    section > h2 {
+      font-size: 1.45rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    section > h2 .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.75rem;
+      height: 1.75rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      margin: 1.5rem 0 0.75rem;
+      color: var(--text);
+    }
+
+    p { margin-bottom: 0.85rem; color: var(--text); }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    @media (max-width: 640px) {
+      .compare-grid { grid-template-columns: 1fr; }
+    }
+
+    .compare-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+    }
+
+    .compare-card h4 {
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-muted);
+    }
+
+    .compare-card ul {
+      padding-left: 1.1rem;
+      font-size: 0.92rem;
+    }
+
+    .compare-card li { margin-bottom: 0.35rem; }
+
+    .steps {
+      list-style: none;
+      counter-reset: step;
+      margin: 1rem 0;
+    }
+
+    .steps > li {
+      counter-increment: step;
+      position: relative;
+      padding: 1rem 1rem 1rem 3.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 0.75rem;
+    }
+
+    .steps > li::before {
+      content: counter(step);
+      position: absolute;
+      left: 1rem;
+      top: 1rem;
+      width: 1.65rem;
+      height: 1.65rem;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .steps strong { color: #fff; }
+
+    .guide-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .guide-step-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .guide-step-num {
+      flex-shrink: 0;
+      width: 1.75rem;
+      height: 1.75rem;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .guide-step-header h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .guide-step p {
+      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .guide-step p:last-child { margin-bottom: 0; }
+
+    .guide-screenshot {
+      display: block;
+      max-width: 320px;
+      width: 100%;
+      margin: 0.75rem auto 0;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .hint {
+      background: var(--info-soft);
+      border-left: 3px solid var(--info);
+      padding: 0.85rem 1rem;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin: 1rem 0;
+      font-size: 0.93rem;
+    }
+
+    .hint.warning {
+      background: var(--warning-soft);
+      border-left-color: var(--warning);
+    }
+
+    .hint.success {
+      background: var(--accent-soft);
+      border-left-color: var(--accent);
+    }
+
+    code, .code-block {
+      font-family: var(--mono);
+      font-size: 0.88rem;
+    }
+
+    code {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.15rem 0.45rem;
+      border-radius: 6px;
+      color: #b8d4ff;
+    }
+
+    .code-block {
+      display: block;
+      background: #0a0e14;
+      border: 1px solid var(--border);
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius);
+      margin: 0.75rem 0;
+      overflow-x: auto;
+      color: #b8d4ff;
+    }
+
+    .faq details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 0.6rem;
+      overflow: hidden;
+    }
+
+    .faq summary {
+      padding: 0.9rem 1.1rem;
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq summary::-webkit-details-marker { display: none; }
+
+    .faq summary::after {
+      content: "+";
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      font-weight: 400;
+    }
+
+    .faq details[open] summary::after { content: "−"; }
+
+    .faq .answer {
+      padding: 0 1.1rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    footer {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    .download-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img class="brand-logo" src="element-logo.svg" width="64" height="64" alt="Element">
+      <div class="brand-title">Element</div>
+      <h1>连接我们自己的聊天服务</h1>
+      <p class="subtitle">
+        如果你习惯用 Telegram，可以把 Matrix 理解成类似的即时通讯平台。
+        我们自建了服务器（homeserver），请按本指南用 <strong>Element X</strong>（iPhone）或 <strong>网页版</strong> 连接，而不是默认的 matrix.org。
+      </p>
+    </header>
+
+    <aside class="server-card" id="server-info">
+      <h2>你的连接信息</h2>
+      <dl class="server-info">
+        <div class="server-row">
+          <dt>服务器地址</dt>
+          <dd id="homeserver-url">yyyy.im</dd>
+        </div>
+        <div class="server-row">
+          <dt>用户 ID 后缀</dt>
+          <dd id="server-name">@用户名:yyyy.im</dd>
+        </div>
+        <div class="server-row">
+          <dt>网页版入口</dt>
+          <dd id="element-web-url">https://element.yyyy.im</dd>
+        </div>
+        <div class="server-row">
+          <dt>注册方式</dt>
+          <dd>邮箱 + 用户名 + 密码 + 管理员发放的注册令牌</dd>
+        </div>
+      </dl>
+    </aside>
+
+    <nav class="toc">
+      <h2>目录</h2>
+      <ol>
+        <li><a href="#element-x">iPhone：安装与登录</a></li>
+        <li><a href="#element-web">电脑：网页版与桌面端</a></li>
+        <li><a href="#intro">和 Telegram 有什么不同？</a></li>
+        <li><a href="#concepts">几个容易混淆的概念</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ol>
+    </nav>
+
+    <section id="element-x">
+      <h2><span class="num">1</span>iPhone：安装与登录</h2>
+
+      <div class="download-links">
+        <a class="btn btn-primary" href="https://apps.apple.com/app/element-x/id1631335820" target="_blank" rel="noopener">App Store</a>
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=io.element.android.x" target="_blank" rel="noopener">Google Play</a>
+      </div>
+
+      <div class="guide-step">
+        <div class="guide-step-header">
+          <span class="guide-step-num">1</span>
+          <h3>在 App Store 安装 Element X</h3>
+        </div>
+        <p>
+          打开 App Store，搜索 <strong>element</strong>，找到并安装 <strong>Element X</strong>（绿色图标，副标题为「Sovereign. Seamless. On Matrix」）。
+          请注意不要安装 <strong>Element Classic</strong>，那是旧版客户端。
+        </p>
+        <img class="guide-screenshot" src="appstore-ElementX.jpg" alt="App Store 搜索 element 并选择 Element X">
+      </div>
+
+      <div class="guide-step">
+        <div class="guide-step-header">
+          <span class="guide-step-num">2</span>
+          <h3>选择「创建账户」或「手动登录」</h3>
+        </div>
+        <p>
+          首次打开 Element X 后：<strong>新用户</strong>点击 <strong>「创建账户」</strong>；<strong>已有账号</strong>点击 <strong>「手动登录」</strong>。
+          注册时需填写邮箱、用户名、密码，以及管理员发放的<strong>注册令牌</strong>。
+        </p>
+        <img class="guide-screenshot" src="element-login.jpg" alt="Element X 欢迎页，创建账户或手动登录">
+      </div>
+
+      <div class="guide-step">
+        <div class="guide-step-header">
+          <span class="guide-step-num">3</span>
+          <h3>更改账户提供方</h3>
+        </div>
+        <p>
+          此时页面默认显示「即将登录 matrix.org」。<strong>不要</strong>直接点「继续」，请点击下方的 <strong>「更改账户提供方」</strong>，以便连接我们的服务器。
+        </p>
+        <img class="guide-screenshot" src="changprovider.jpg" alt="点击更改账户提供方，不要直接继续 matrix.org">
+      </div>
+
+      <div class="guide-step">
+        <div class="guide-step-header">
+          <span class="guide-step-num">4</span>
+          <h3>输入服务器地址</h3>
+        </div>
+        <p>
+          在「主服务器 URL」一栏输入我们的域名，然后点击 <strong>「继续」</strong>：
+        </p>
+        <span class="code-block" id="homeserver-input">yyyy.im</span>
+        <img class="guide-screenshot" src="inputdomain.jpg" alt="输入服务器地址 yyyy.im 并点击继续">
+      </div>
+
+      <div class="guide-step">
+        <div class="guide-step-header">
+          <span class="guide-step-num">5</span>
+          <h3>完成注册或 MAS 登录</h3>
+        </div>
+        <p>
+          点击「继续」后，App 会跳转到浏览器打开注册或登录页面（MAS 认证流程）。
+          <strong>新用户</strong>请填写邮箱、用户名、密码及注册令牌；<strong>已有账号</strong>直接登录。
+          完成后自动返回 Element X，即可进入聊天界面。
+        </p>
+        <p>
+          若浏览器未自动返回，请手动切回 Element X 查看是否已成功。
+        </p>
+      </div>
+
+      <div class="hint">
+        <strong>提示：</strong>Element X 默认会连到 <code>matrix.org</code>。务必在步骤 3、4 中改成我们的服务器 <code id="homeserver-hint-2">yyyy.im</code>，否则看不到我们的群组和联系人。
+      </div>
+
+      <h3>多设备登录</h3>
+      <p>
+        在新手机上登录后，Element X 会提示<strong>验证此设备</strong>。请在已登录的旧设备上确认，或使用下方保存的恢复密钥，这样才能看到端到端加密的历史消息。
+      </p>
+
+      <h3>安全备份与恢复密钥</h3>
+      <p>
+        Matrix 的加密消息与<strong>设备密钥</strong>绑定，不像 Telegram 那样自动云端恢复。
+        首次登录成功后，请尽快在 Element X 中设置<strong>安全备份</strong>并妥善保存<strong>恢复密钥</strong>（Recovery Key）。
+      </p>
+      <ol class="steps">
+        <li>
+          打开 Element X → <strong>设置</strong> → <strong>加密</strong>（或「Secure backup」）→ 开启安全备份。
+        </li>
+        <li>
+          按提示生成恢复密钥，将其<strong>抄写或保存到密码管理器</strong>，不要只截图或只留在手机相册里。
+        </li>
+        <li>
+          换手机、重装 App 或旧设备不可用时，在新设备登录后输入恢复密钥，才能解密历史加密消息。
+        </li>
+      </ol>
+      <div class="hint warning">
+        <strong>重要：</strong>若未保存恢复密钥且旧设备已不可用，历史加密消息<strong>无法找回</strong>。请务必在首次登录后完成备份。
+      </div>
+      <div class="hint">
+        <strong>注意：</strong>恢复密钥只用于解密加密聊天记录，<strong>不能</strong>用于找回或重置登录密码。忘记密码请联系管理员处理。
+      </div>
+    </section>
+
+    <section id="element-web">
+      <h2><span class="num">2</span>电脑：网页版与桌面端</h2>
+
+      <h3>网页版</h3>
+      <p>在浏览器打开我们部署的 Element Web，页面已预设我们的 homeserver，直接登录即可：</p>
+
+      <div class="download-links">
+        <a class="btn btn-primary" id="element-web-btn" href="https://element.yyyy.im" target="_blank" rel="noopener">打开网页版</a>
+      </div>
+
+      <ol class="steps">
+        <li>
+          在浏览器访问：<span class="code-block" id="element-web-inline">https://element.yyyy.im</span>
+        </li>
+        <li>
+          按页面提示完成 MAS 登录（与手机端相同的认证流程）。
+        </li>
+        <li>
+          登录成功后即可在电脑上收发消息，与手机 App 同步。
+        </li>
+      </ol>
+
+      <div class="hint">
+        <strong>和 Element X 的关系：</strong>网页版和手机 App 登录的是同一个账号。在网页发消息，手机上会同步收到；反之亦然。
+      </div>
+
+      <h3>桌面端（Element Desktop）</h3>
+      <p>
+        Mac / Windows / Linux 可安装官方桌面客户端，连接方式与手机端相同，需手动指定我们的服务器地址。
+      </p>
+
+      <div class="download-links">
+        <a class="btn btn-primary" href="https://element.io/download" target="_blank" rel="noopener">下载 Element Desktop</a>
+      </div>
+
+      <ol class="steps">
+        <li>
+          从 <a href="https://element.io/download" target="_blank" rel="noopener">element.io/download</a> 安装 Element Desktop。
+        </li>
+        <li>
+          首次打开时，不要直接登录 matrix.org。点击 <strong>「编辑」</strong> 或 <strong>「使用自定义服务器」</strong>，将 homeserver 改为：
+          <span class="code-block" id="homeserver-desktop">yyyy.im</span>
+        </li>
+        <li>
+          <strong>新用户</strong>选择注册，填写邮箱、用户名、密码及管理员发放的注册令牌；<strong>已有账号</strong>直接登录（MAS 认证流程，与手机端相同）。
+        </li>
+        <li>
+          登录成功后，消息与手机、网页版同步。同样建议在设置中开启<strong>安全备份</strong>并保存恢复密钥。
+        </li>
+      </ol>
+    </section>
+
+    <section id="intro">
+      <h2><span class="num">3</span>和 Telegram 有什么不同？</h2>
+      <p>
+        Matrix 是一个开放的聊天协议，Element X 是其中一个客户端（就像 Telegram 是 Telegram 服务器的客户端）。
+        我们的账号和数据都托管在<strong>自己的服务器</strong>上，不依赖 matrix.org 或 Telegram。
+      </p>
+
+      <div class="compare-grid">
+        <div class="compare-card">
+          <h4>Telegram 里你熟悉的</h4>
+          <ul>
+            <li>私聊、群组、频道</li>
+            <li>发文字、图片、文件</li>
+            <li>手机 + 电脑多端同步</li>
+            <li>@用户名 找人</li>
+          </ul>
+        </div>
+        <div class="compare-card">
+          <h4>在 Matrix / Element X 里</h4>
+          <ul>
+            <li><strong>房间（Room）</strong> ≈ 群组</li>
+            <li><strong>私信</strong> ≈ 私聊</li>
+            <li><strong>Spaces</strong> ≈ 文件夹 / 分类</li>
+            <li>用户 ID 形如 <code id="user-id-example">@alice:yyyy.im</code></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hint success">
+        <strong>一句话：</strong>安装 Element X → 选择我们的服务器 <code id="homeserver-hint">yyyy.im</code> → 完成登录 → 开始聊天。
+      </div>
+    </section>
+
+    <section id="concepts">
+      <h2><span class="num">4</span>几个容易混淆的概念</h2>
+      <ul class="steps">
+        <li>
+          <strong>用户名 vs 显示名</strong><br>
+          用户名（如 <code>@alice</code>）用于登录和 @ 提及；显示名可以随意改，只影响别人看到的昵称。
+        </li>
+        <li>
+          <strong>房间 vs 频道</strong><br>
+          Matrix 的「房间」既可以两人私聊，也可以是几百人的群。没有 Telegram 那种单向广播频道，大群公告通常用置顶消息实现。
+        </li>
+        <li>
+          <strong>不要和 matrix.org 用户混淆</strong><br>
+          <code>@user:matrix.org</code> 是公共服务器用户，<code id="our-user-example">@user:yyyy.im</code> 才是我们服务器上的用户。
+        </li>
+      </ul>
+    </section>
+
+    <section id="faq">
+      <h2><span class="num">5</span>常见问题</h2>
+
+      <div class="faq">
+        <details>
+          <summary>换手机后看不到以前的加密消息？</summary>
+          <div class="answer">
+            加密消息与设备密钥绑定。换机后请用旧设备扫码验证新设备，或在新设备上输入此前保存的<strong>恢复密钥</strong>。
+            若既无旧设备、也未保存恢复密钥，历史加密消息将无法恢复。
+          </div>
+        </details>
+        <details>
+          <summary>恢复密钥是什么？必须设置吗？</summary>
+          <div class="answer">
+            恢复密钥（Recovery Key）用于在新设备上解密历史加密消息。Matrix 的加密消息不会自动云端备份，<strong>强烈建议</strong>首次登录后在设置中开启安全备份并保存恢复密钥。
+            请将其存放在密码管理器或安全的地方；丢失后若旧设备也不可用，历史加密消息将无法恢复。
+            恢复密钥<strong>不能</strong>用于找回登录密码，二者请勿混淆。
+          </div>
+        </details>
+        <details>
+          <summary>忘记密码怎么办？</summary>
+          <div class="answer">
+            目前系统<strong>暂不支持</strong>自助找回密码，登录页也没有「忘记密码」选项。
+            若忘记登录密码，请<strong>联系管理员</strong>重置。
+            重置后可使用新密码正常登录，账号、房间和联系人不受影响；若此前保存了恢复密钥，登录后仍可在新设备上解密历史加密消息。
+          </div>
+        </details>
+        <details>
+          <summary>网页版和手机能同时在线吗？</summary>
+          <div class="answer">
+            可以。Matrix 支持多设备同时登录。首次在新设备登录加密房间时，可能需要完成一次设备验证。
+          </div>
+        </details>
+        <details>
+          <summary>Element X 和旧版 Element（Classic）有什么区别？</summary>
+          <div class="answer">
+            Element X 是新一代客户端，界面更简洁、速度更快，是我们推荐的手机 App。
+            旧版 Element 仍可使用，连接方式类似，但新功能优先在 Element X 上提供。
+          </div>
+        </details>
+        <details>
+          <summary>能发多大的文件？</summary>
+          <div class="answer">
+            服务器当前限制单个文件最大 <strong>2 GB</strong>。超过此大小的文件无法上传；若上传失败，请先检查文件大小是否超出限制。
+          </div>
+        </details>
+        <details>
+          <summary>聊天里的文件会永久保存吗？</summary>
+          <div class="answer">
+            不会。服务器会定期清理媒体文件：<strong>本服务器上传的文件保留 60 天</strong>，从其他 Matrix 服务器缓存过来的外部文件保留 <strong>10 天</strong>。
+            到期后文件链接可能失效。重要资料请自行备份到本地，不要只依赖聊天记录中的附件。
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <!-- <p>需要帮助？请联系管理员。</p>
+      <p style="margin-top: 0.5rem;">
+        基于 <a href="https://github.com/spantaleev/matrix-docker-ansible-deploy" target="_blank" rel="noopener">matrix-docker-ansible-deploy</a> 部署 ·
+        客户端 <a href="https://element.io" target="_blank" rel="noopener">Element</a>
+      </p> -->
+    </footer>
+  </div>
+
+  <script>
+    const CONFIG = {
+      serverInput: "yyyy.im",
+      serverName: "yyyy.im",
+      elementWebUrl: "https://element.yyyy.im",
+      communityName: "我们的聊天服务"
+    };
+
+    const sn = CONFIG.serverName;
+    const ew = CONFIG.elementWebUrl;
+    const input = CONFIG.serverInput;
+
+    document.getElementById("homeserver-url").textContent = input;
+    document.getElementById("server-name").textContent = "@用户名:" + sn;
+    document.getElementById("element-web-url").textContent = ew;
+    document.getElementById("homeserver-input").textContent = input;
+    document.getElementById("homeserver-desktop").textContent = input;
+    document.getElementById("element-web-inline").textContent = ew;
+    document.getElementById("user-id-example").textContent = "@alice:" + sn;
+    document.getElementById("our-user-example").textContent = "@user:" + sn;
+    document.getElementById("homeserver-hint").textContent = input;
+    document.getElementById("homeserver-hint-2").textContent = input;
+    document.getElementById("element-web-btn").href = ew;
+  </script>
+</body>
+</html>
