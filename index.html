@@ -529,6 +529,9 @@
           首次打开 Element X 后：<strong>新用户</strong>点击 <strong>「创建账户」</strong>；<strong>已有账号</strong>点击 <strong>「手动登录」</strong>。
           注册时需填写邮箱、用户名、密码，以及管理员发放的<strong>注册令牌</strong>。
         </p>
+        <p>
+          <strong>请勿使用「使用二维码登录」。</strong>该功能依赖尚未正式落地的 Matrix 扫码登录协议（<a href="https://github.com/matrix-org/matrix-spec-proposals/pull/4108" target="_blank" rel="noopener">MSC4108</a>），目前服务端未完整支持，扫码后通常会失败或超时。请改用上方的创建账户 / 手动登录。
+        </p>
         <img class="guide-screenshot" src="element-login.jpg" alt="Element X 欢迎页，创建账户或手动登录">
       </div>
 
@@ -726,6 +729,14 @@
           </div>
         </details>
         <details>
+          <summary>「使用二维码登录」为什么不能用？</summary>
+          <div class="answer">
+            Element X 欢迎页的「使用二维码登录」依赖 Matrix 扫码登录协议（<a href="https://github.com/matrix-org/matrix-spec-proposals/pull/4108" target="_blank" rel="noopener">MSC4108</a>），需要已登录的设备（如网页版）生成二维码，再由新设备扫描完成登录和加密密钥同步。
+            该协议目前仍处于实验阶段，尚未纳入正式标准，<strong>我们的服务器暂未完整支持此功能</strong>，使用时常见失败或超时。
+            请改用<strong>「创建账户」</strong>或<strong>「手动登录」</strong>，按本指南输入服务器地址 <code id="homeserver-faq">yyyy.im</code> 完成注册或登录。
+          </div>
+        </details>
+        <details>
           <summary>忘记密码怎么办？</summary>
           <div class="answer">
             目前系统<strong>暂不支持</strong>自助找回密码，登录页也没有「忘记密码」选项。
@@ -793,6 +804,7 @@
     document.getElementById("our-user-example").textContent = "@user:" + sn;
     document.getElementById("homeserver-hint").textContent = input;
     document.getElementById("homeserver-hint-2").textContent = input;
+    document.getElementById("homeserver-faq").textContent = input;
     document.getElementById("element-web-btn").href = ew;
   </script>
 </body>
