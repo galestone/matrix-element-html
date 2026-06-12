@@ -12,6 +12,8 @@ Matrix / Element 连接指南，部署后可作为根域名首页展示。
 | `element-login.jpg` | 手动登录步骤截图 |
 | `changprovider.jpg` | 更改账户提供方步骤截图 |
 | `inputdomain.jpg` | 输入服务器地址步骤截图 |
+| `chat-layout.png` | 消息布局（消息气泡）设置截图 |
+| `space-group.png` | Space 分组 / 添加房间截图 |
 
 `README.md` 仅供仓库阅读，**无需**上传到服务器。
 
@@ -34,7 +36,9 @@ Matrix / Element 连接指南，部署后可作为根域名首页展示。
 ├── appstore-ElementX.jpg
 ├── element-login.jpg
 ├── changprovider.jpg
-└── inputdomain.jpg
+├── inputdomain.jpg
+├── chat-layout.png
+└── space-group.png
 ```
 
 > `.well-known/` 由 [matrix-docker-ansible-deploy](https://github.com/spantaleev/matrix-docker-ansible-deploy) 管理，用于 Matrix 联邦与客户端发现。自定义 `index.html` 与其共存，互不影响。
@@ -75,13 +79,15 @@ rsync -av \
   element-login.jpg \
   changprovider.jpg \
   inputdomain.jpg \
+  chat-layout.png \
+  space-group.png \
   user@your-server:/matrix/static-files/public/
 ```
 
 或使用 `scp`：
 
 ```bash
-scp index.html element-logo.svg *.jpg user@your-server:/matrix/static-files/public/
+scp index.html element-logo.svg *.jpg *.png user@your-server:/matrix/static-files/public/
 ```
 
 ## 3. 验证
