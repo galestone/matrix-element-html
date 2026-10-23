@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Element</title>
   <link rel="icon" type="image/svg+xml" href="element-logo.svg">
-  <meta name="description" content="面向 Telegram 用户的 Matrix / Element X 入门指南：如何连接 yyyy.im homeserver 并开始聊天。">
+  <meta name="description" content="面向 Telegram 用户的 Matrix / Element X 入门指南：如何连接 taobao-shopvn.com homeserver 并开始聊天。">
   <style>
     :root {
       --bg: #0f1419;
@@ -472,15 +472,15 @@
       <dl class="server-info">
         <div class="server-row">
           <dt>服务器地址</dt>
-          <dd id="homeserver-url">yyyy.im</dd>
+          <dd id="homeserver-url">taobao-shopvn.com</dd>
         </div>
         <div class="server-row">
           <dt>用户 ID 后缀</dt>
-          <dd id="server-name">@用户名:yyyy.im</dd>
+          <dd id="server-name">@用户名:taobao-shopvn.com</dd>
         </div>
         <div class="server-row">
           <dt>网页版入口</dt>
-          <dd id="element-web-url">https://element.yyyy.im</dd>
+          <dd id="element-web-url">https://element.taobao-shopvn.com</dd>
         </div>
         <div class="server-row">
           <dt>注册方式</dt>
@@ -513,7 +513,7 @@
       <div class="guide-step">
         <div class="guide-step-header">
           <span class="guide-step-num">1</span>
-          <h3>在 App Store 安装 Element X</h3>
+          <h3>在 App Store 安装  X</h3>
         </div>
         <p>
           打开 App Store，搜索 <strong>element</strong>，找到并安装 <strong>Element X</strong>（绿色图标，副标题为「Sovereign. Seamless. On Matrix」）。
@@ -556,8 +556,8 @@
         <p>
           在「主服务器 URL」一栏输入我们的域名，然后点击 <strong>「继续」</strong>：
         </p>
-        <span class="code-block" id="homeserver-input">yyyy.im</span>
-        <img class="guide-screenshot" src="inputdomain.jpg" alt="输入服务器地址 yyyy.im 并点击继续">
+        <span class="code-block" id="homeserver-input">taobao-shopvn.com</span>
+        <img class="guide-screenshot" src="inputdomain.jpg" alt="输入服务器地址 taobao-shopvn.com 并点击继续">
       </div>
 
       <div class="guide-step">
@@ -576,7 +576,7 @@
       </div>
 
       <div class="hint">
-        <strong>提示：</strong>Element X 默认会连到 <code>matrix.org</code>。务必在步骤 3、4 中改成我们的服务器 <code id="homeserver-hint-2">yyyy.im</code>，否则看不到我们的群组和联系人。
+        <strong>提示：</strong>Element X 默认会连到 <code>matrix.org</code>。务必在步骤 3、4 中改成我们的服务器 <code id="homeserver-hint-2">taobao-shopvn.com</code>，否则看不到我们的群组和联系人。
       </div>
 
       <h3>多设备登录</h3>
@@ -615,12 +615,12 @@
       <p>在浏览器打开我们部署的 Element Web，页面已预设我们的 homeserver，直接登录即可：</p>
 
       <div class="download-links">
-        <a class="btn btn-primary" id="element-web-btn" href="https://element.yyyy.im" target="_blank" rel="noopener">打开网页版</a>
+        <a class="btn btn-primary" id="element-web-btn" href="https://element.taobao-shopvn.com" target="_blank" rel="noopener">打开网页版</a>
       </div>
 
       <ol class="steps">
         <li>
-          在浏览器访问：<span class="code-block" id="element-web-inline">https://element.yyyy.im</span>
+          在浏览器访问：<span class="code-block" id="element-web-inline">https://element.taobao-shopvn.com</span>
         </li>
         <li>
           按页面提示完成 MAS 登录（与手机端相同的认证流程）。
@@ -649,7 +649,7 @@
         </li>
         <li>
           首次打开时，不要直接登录 matrix.org。点击 <strong>「编辑」</strong> 或 <strong>「使用自定义服务器」</strong>，将 homeserver 改为：
-          <span class="code-block" id="homeserver-desktop">yyyy.im</span>
+          <span class="code-block" id="homeserver-desktop">taobao-shopvn.com</span>
         </li>
         <li>
           <strong>新用户</strong>选择注册，填写邮箱、用户名、密码及管理员发放的注册令牌；<strong>已有账号</strong>直接登录（MAS 认证流程，与手机端相同）。
@@ -683,13 +683,13 @@
             <li><strong>房间（Room）</strong> ≈ 群组</li>
             <li><strong>私信</strong> ≈ 私聊</li>
             <li><strong>Spaces</strong> ≈ 文件夹 / 分类</li>
-            <li>用户 ID 形如 <code id="user-id-example">@alice:yyyy.im</code></li>
+            <li>用户 ID 形如 <code id="user-id-example">@alice:taobao-shopvn.com</code></li>
           </ul>
         </div>
       </div>
 
       <div class="hint success">
-        <strong>一句话：</strong>安装 Element X → 选择我们的服务器 <code id="homeserver-hint">yyyy.im</code> → 完成登录 → 开始聊天。
+        <strong>一句话：</strong>安装 Element X → 选择我们的服务器 <code id="homeserver-hint">taobao-shopvn.com</code> → 完成登录 → 开始聊天。
       </div>
     </section>
 
@@ -706,7 +706,7 @@
         </li>
         <li>
           <strong>不要和 matrix.org 用户混淆</strong><br>
-          <code>@user:matrix.org</code> 是公共服务器用户，<code id="our-user-example">@user:yyyy.im</code> 才是我们服务器上的用户。
+          <code>@user:matrix.org</code> 是公共服务器用户，<code id="our-user-example">@user:taobao-shopvn.com</code> 才是我们服务器上的用户。
         </li>
       </ul>
     </section>
@@ -805,7 +805,7 @@
           <div class="answer">
             Element X 欢迎页的「使用二维码登录」依赖 Matrix 扫码登录协议（<a href="https://github.com/matrix-org/matrix-spec-proposals/pull/4108" target="_blank" rel="noopener">MSC4108</a>），需要已登录的设备（如网页版）生成二维码，再由新设备扫描完成登录和加密密钥同步。
             该协议目前仍处于实验阶段，尚未纳入正式标准，<strong>我们的服务器暂未完整支持此功能</strong>，使用时常见失败或超时。
-            请改用<strong>「创建账户」</strong>或<strong>「手动登录」</strong>，按本指南输入服务器地址 <code id="homeserver-faq">yyyy.im</code> 完成注册或登录。
+            请改用<strong>「创建账户」</strong>或<strong>「手动登录」</strong>，按本指南输入服务器地址 <code id="homeserver-faq">taobao-shopvn.com</code> 完成注册或登录。
           </div>
         </details>
         <details>
@@ -856,9 +856,9 @@
 
   <script>
     const CONFIG = {
-      serverInput: "yyyy.im",
-      serverName: "yyyy.im",
-      elementWebUrl: "https://element.yyyy.im",
+      serverInput: "taobao-shopvn.com",
+      serverName: "taobao-shopvn.com",
+      elementWebUrl: "https://element.taobao-shopvn.com",
       communityName: "我们的聊天服务"
     };
 
